@@ -17,14 +17,14 @@ Built with Next.js 15 on AWS Amplify (Gen 3), free Basic plan, $0/month within p
 
 Chapters:
 00:00 Entry for the AWS Amplify Your Ideas competition
-00:09 The problem for local small businesses
-00:40 Live audit
-00:55 Revenue leakage simulator
-01:04 Search snippet preview and diagnostic signals
-01:12 30-day action plan with saved progress
-01:24 Copy-paste fixes
-01:35 Competitor diff, Spanish, export
-01:47 AWS Amplify architecture
-02:00 Amplify skill from the AWS Agent Toolkit
-02:15 Commercial potential and pricing
-02:35 Try it live
+00:08 The problem for local small businesses
+00:37 Live audit
+00:51 Revenue leakage simulator
+01:00 Search snippet preview and diagnostic signals
+01:08 30-day action plan with saved progress
+01:19 Copy-paste fixes
+01:29 Competitor diff, Spanish, export
+01:40 AWS Amplify architecture
+01:52 Amplify skill from the AWS Agent Toolkit
+02:06 Commercial potential and pricing
+02:25 Try it live
