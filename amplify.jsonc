@@ -1,0 +1,24 @@
+{
+  "name": "pymepulse",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "database": {
+      "maxBackendCapacityUnits": 1,
+      "backupRetentionDays": 1
+    },
+    "auth": {
+      "appName": "PymePulse",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}

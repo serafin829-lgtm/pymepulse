@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="960" height="440" fill="#09090B" />
+  <rect x="16" y="16" width="928" height="408" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <text x="40" y="54" fill="#F4F4F5" font-size="18" font-weight="600">PymePulse — AWS Amplify (Gen 3) Architecture</text>
+  <text x="40" y="76" fill="#71717A" font-size="12" font-family="monospace">Commercial Potential (#commercial-potential) · Free Basic Plan ($0.00/mo)</text>
+
+  <!-- Client Box -->
+  <rect x="40" y="115" width="210" height="190" fill="#111114" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+  <text x="58" y="142" fill="#10B981" font-size="10" font-family="monospace">01 · CLIENT WORKSPACE</text>
+  <text x="58" y="165" fill="#F4F4F5" font-size="14" font-weight="600">Next.js 15 App Router</text>
+  <text x="58" y="190" fill="#A1A1AA" font-size="11">• Bilingual UI (EN / ES)</text>
+  <text x="58" y="210" fill="#A1A1AA" font-size="11">• Revenue Leakage Simulator</text>
+  <text x="58" y="230" fill="#A1A1AA" font-size="11">• Live vs Patched SERP</text>
+  <text x="58" y="250" fill="#A1A1AA" font-size="11">• 30-Day Score Projection</text>
+  <text x="58" y="270" fill="#A1A1AA" font-size="11">• Copy-Paste Code Patches</text>
+  <text x="58" y="290" fill="#A1A1AA" font-size="11">• Markdown / PDF Export</text>
+
+  <!-- Arrow 1 -->
+  <line x1="250" y1="210" x2="296" y2="210" stroke="#10B981" stroke-width="1.5" />
+  <polygon points="296,205 306,210 296,215" fill="#10B981" />
+
+  <!-- SSR Engine Box -->
+  <rect x="308" y="115" width="290" height="190" fill="#111114" stroke="#10B981" stroke-width="1" />
+  <text x="326" y="142" fill="#10B981" font-size="10" font-family="monospace">02 · AWS AMPLIFY SSR + EDGE CDN</text>
+  <text x="326" y="165" fill="#F4F4F5" font-size="14" font-weight="600">Multi-Signal Audit Engine</text>
+  <text x="326" y="190" fill="#A1A1AA" font-size="11">• POST /api/audit (SSRF Guard + Cheerio)</text>
+  <text x="326" y="210" fill="#A1A1AA" font-size="11">• Real HTTP TTFB, TLS &amp; Security Headers</text>
+  <text x="326" y="230" fill="#A1A1AA" font-size="11">• LocalBusiness JSON-LD &amp; Meta Inspector</text>
+  <text x="326" y="250" fill="#A1A1AA" font-size="11">• Click-to-Call (tel:) &amp; WhatsApp Detector</text>
+  <text x="326" y="270" fill="#A1A1AA" font-size="11">• EU GDPR &amp; Spain LSSI-CE Legal Scanner</text>
+  <text x="326" y="290" fill="#A1A1AA" font-size="11">• POST /api/compare (Competitor Diff)</text>
+
+  <!-- Arrow 2 -->
+  <line x1="598" y1="168" x2="646" y2="168" stroke="#10B981" stroke-width="1.5" />
+  <polygon points="646,163 656,168 646,173" fill="#10B981" />
+
+  <!-- Arrow 3 -->
+  <line x1="598" y1="255" x2="646" y2="255" stroke="#A1A1AA" stroke-width="1.2" stroke-dasharray="4 3" />
+  <polygon points="646,250 656,255 646,260" fill="#A1A1AA" />
+
+  <!-- Backend Box -->
+  <rect x="658" y="115" width="262" height="106" fill="#111114" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+  <text x="676" y="140" fill="#10B981" font-size="10" font-family="monospace">03 · AMPLIFY BACKEND (amplify.jsonc)</text>
+  <text x="676" y="162" fill="#F4F4F5" font-size="13" font-weight="600">PostgreSQL 17 + Better Auth</text>
+  <text x="676" y="182" fill="#A1A1AA" font-size="11">• SQL Migrations (migrations/*.sql)</text>
+  <text x="676" y="200" fill="#A1A1AA" font-size="11">• Row-Level Security + PostgREST API</text>
+
+  <!-- External Box -->
+  <rect x="658" y="233" width="262" height="72" fill="#111114" stroke="rgba(255,255,255,0.10)" stroke-width="1" />
+  <text x="676" y="256" fill="#F59E0B" font-size="10" font-family="monospace">04 · LIVE TARGET WEBSITES</text>
+  <text x="676" y="276" fill="#F4F4F5" font-size="12" font-weight="600">Public small business websites</text>
+  <text x="676" y="294" fill="#71717A" font-size="10">9s timeout · Zero paid APIs required</text>
+
+  <!-- Footer bar -->
+  <rect x="40" y="335" width="880" height="62" fill="#111114" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+  <text x="58" y="361" fill="#F4F4F5" font-size="11" font-family="monospace">Deploy: aws agent-toolkit add-skill --skill-name aws-amplify  →  aws amplifygen3 deploy  →  aws amplifygen3 deploy --env production</text>
+  <text x="58" y="382" fill="#71717A" font-size="11">Preview &amp; Production have isolated backends · Basic plan allowances apply</text>
+</svg>
