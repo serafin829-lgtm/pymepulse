@@ -42,7 +42,7 @@ Traditional enterprise SEO suites cost €100–€400/month and overwhelm busin
 
 | Layer | Technology | Monthly Cost (Free Basic Plan) |
 | --- | --- | --- |
-| Frontend & SSR API | Next.js 15 App Router + Tailwind CSS v4 + Cheerio | $0.00 |
+| Frontend & SSR API | Next.js 15 App Router + Tailwind CSS v4 + HTML Parser | $0.00 |
 | Hosting & Edge CDN | AWS Amplify Gen 3 (`amplify.jsonc` + Next.js adapter) | $0.00 |
 | Database & Auth | **Planned:** managed PostgreSQL 17 (`migrations/*.sql` + RLS) & managed authentication. Not connected on the live deployment, which uses the local JSON fallback | $0.00 |
 | Local Dev Fallback | Local JSON persistence when `AMPLIFY_BACKEND_URL` is absent | $0.00 |
@@ -123,7 +123,7 @@ The Amplify skill was installed with the official AWS Agent Toolkit command:
 aws agent-toolkit add-skill --skill-name aws-amplify
 ```
 
-The real terminal output, a rendered image of it, and the installed skill files are in [`docs/skill-proof/`](./docs/skill-proof/). The installed skill is also committed at [`.kiro/skills/aws-amplify/`](./.kiro/skills/aws-amplify/).
+The real terminal output, a rendered image of it, and the installed skill files are in [`docs/skill-proof/`](./docs/skill-proof/). The toolkit installed the skill into an AI coding agent config folder, and a copy is available in [docs/skill-proof/installed-skill/](./docs/skill-proof/installed-skill/).
 
 ---
 

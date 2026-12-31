@@ -67,22 +67,22 @@ export function ArchitectureModal({ open, locale, onClose }: ArchitectureModalPr
             },
             {
               icon: Database,
-              status: locale === "es" ? "Planificado" : "Planned",
+              status: locale === "es" ? "Planificado · sin conectar" : "Planned · not connected",
               live: false,
-              title: "Managed PostgreSQL 17 + RLS",
-              desc: "Schema and migrations are ready in migrations/. The live deployment uses the built-in JSON fallback until the backend is connected.",
+              title: locale === "es" ? "PostgreSQL 17 gestionado + RLS — PLANIFICADO" : "Managed PostgreSQL 17 + RLS — PLANNED",
+              desc: locale === "es" ? "Planificado, sin conectar. La app publicada guarda los datos en el archivo JSON local." : "Planned, not connected. The live app stores data with the local JSON fallback.",
             },
             {
               icon: Shield,
-              status: locale === "es" ? "Planificado" : "Planned",
+              status: locale === "es" ? "Planificado · sin conectar" : "Planned · not connected",
               live: false,
-              title: "Managed authentication",
+              title: locale === "es" ? "Autenticación gestionada — PLANIFICADO" : "Managed authentication — PLANNED",
               desc: "Email and password sign-in is declared in amplify.jsonc for saved accounts. Audits work today without signing in.",
             },
           ].map((card) => (
-            <div key={card.title} className="bg-[#09090B] border border-white/[0.08] p-3.5">
+            <div key={card.title} className={card.live ? "bg-[#09090B] border border-white/[0.08] p-3.5" : "bg-[#09090B] border border-amber-500/30 border-dashed p-3.5"}>
               <div className="flex items-center justify-between mb-2">
-                <card.icon className="w-4 h-4 text-emerald-400" />
+                <card.icon className={card.live ? "w-4 h-4 text-emerald-400" : "w-4 h-4 text-amber-400"} />
                 <span
                   className={`font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 border ${
                     card.live

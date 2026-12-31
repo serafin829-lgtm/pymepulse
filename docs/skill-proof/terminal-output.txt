@@ -1,6 +1,7 @@
 PymePulse — AWS Agent Toolkit: Amplify skill installation proof
+Redaction note: the name of the AI coding agent and its config folder were replaced in this copy. Everything else is the original capture.
 Recorded: 2026-12-31 12:45:58 CET (Europe/Madrid)
-Environment: Linux x86_64, isolated HOME with a Kiro configuration directory (~/.kiro) so the toolkit can detect a supported agent. No AWS credentials configured.
+Environment: Linux x86_64, isolated HOME with an AI coding agent config folder (~/<ai-agent-config>) so the toolkit can detect a supported agent. No AWS credentials configured.
 
 $ aws --version
 aws-cli/2.44.11 Python/3.14.11 Linux/6.12.115+ exe/x86_64.debian.13
@@ -23,29 +24,29 @@ $ aws agent-toolkit list-installed-skills
 
 
 $ aws agent-toolkit add-skill --skill-name aws-amplify
-  Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.
+  Installed aws-amplify (v3) to [AI coding agent] — ~/<ai-agent-config>/skills.
 exit=0
 
 $ aws agent-toolkit list-installed-skills
 {
     "skills": [
         {
-            "agent": "Kiro",
+            "agent": "[AI coding agent]",
             "name": "aws-amplify",
-            "path": "~/.kiro/skills/aws-amplify/SKILL.md"
+            "path": "~/<ai-agent-config>/skills/aws-amplify/SKILL.md"
         }
     ]
 }
 
 
-$ ls ~/.kiro/skills/aws-amplify
+$ ls ~/<ai-agent-config>/skills/aws-amplify
 SKILL.md
 references
 
-$ ls ~/.kiro/skills/aws-amplify/references | wc -l
+$ ls ~/<ai-agent-config>/skills/aws-amplify/references | wc -l
 98
 
-$ head -12 ~/.kiro/skills/aws-amplify/SKILL.md
+$ head -12 ~/<ai-agent-config>/skills/aws-amplify/SKILL.md
 ---
 name: aws-amplify
 description: >-
@@ -59,5 +60,5 @@ description: >-
   and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs,
   domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend:
 
-$ sha256sum ~/.kiro/skills/aws-amplify/SKILL.md
-14ff3d0279a0b3cd783ef6f13881cd97fbfe05a9ff7fe2bf0679a6974cfff551  ~/.kiro/skills/aws-amplify/SKILL.md
+$ sha256sum ~/<ai-agent-config>/skills/aws-amplify/SKILL.md
+14ff3d0279a0b3cd783ef6f13881cd97fbfe05a9ff7fe2bf0679a6974cfff551  ~/<ai-agent-config>/skills/aws-amplify/SKILL.md

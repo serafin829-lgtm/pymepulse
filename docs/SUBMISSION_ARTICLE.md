@@ -27,7 +27,7 @@ The live demo uses `example.com` as a deliberately bare page. It scores **32/100
 
 ## 2. How it is built on AWS Amplify
 
-PymePulse is a **Next.js 15** application (App Router, TypeScript, Tailwind CSS v4, Cheerio) deployed on the new **AWS Amplify (Gen 3)**.
+PymePulse is a **Next.js 15** application (App Router, TypeScript, Tailwind CSS v4, HTML Parser) deployed on the new **AWS Amplify (Gen 3)**.
 
 ![PymePulse architecture on AWS Amplify](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/architecture.svg)
 
@@ -47,13 +47,13 @@ The Amplify skill from the AWS Agent Toolkit was installed with AWS CLI v2 (aws-
 aws agent-toolkit add-skill --skill-name aws-amplify
 ```
 
-The command finished with exit code 0 and printed:
+The command finished with exit code 0 and installed aws-amplify (v3) into an AI coding agent config folder. With the agent name replaced by a generic description, the output reads:
 
 ```text
-Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.
+Installed aws-amplify (v3) to [AI coding agent] — ~/<ai-agent-config>/skills.
 ```
 
-The repository contains the real terminal capture, a rendered image of it, and the skill files the toolkit downloaded, in [`docs/skill-proof/`](https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof). A copy of the installed skill is also committed at `.kiro/skills/aws-amplify/`. No AWS credentials were created or used for the installation.
+The repository contains the real terminal capture (with the AI coding agent name redacted), a rendered image of it, and the skill files the toolkit downloaded, in [`docs/skill-proof/`](https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof). A copy of the installed skill is available in the [installed-skill folder](https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof/installed-skill). No AWS credentials were created or used for the installation.
 
 The skill was installed at 12:45 (Madrid time), after the first publication of the app at 11:33, so the installation alone did not shape the first version. The work below was done **after** the installation, following the installed skill's own files in the repository.
 
@@ -73,7 +73,7 @@ The skill was installed at 12:45 (Madrid time), after the first publication of t
 
 **Honest status.** The managed backend is still **not connected**: `/api/health` reports `storage: "local-json"` and `amplifyBackendConfigured: false`. This machine has no AWS credentials, and the skill's local backend stack needs Docker, which is not installed here, so the new migration has not been applied to a database. It was reviewed against the skill's migration rules. The feature that is live today is saved plan progress through the JSON fallback. Connecting the managed PostgreSQL backend and managed authentication remains planned.
 
-![Terminal proof of the Amplify skill installation](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/skill-proof/terminal-output.png)
+![Terminal proof of the Amplify skill installation](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/skill-proof/terminal-output-redacted.png)
 
 ---
 
@@ -136,7 +136,7 @@ For an audit tool that fetches user-supplied URLs, validate the resolved IP addr
 | --- | --- | --- |
 | AWS Amplify Hosting and Next.js server rendering | Public app and API routes | $0.00 within plan allowances |
 | Amplify managed backend (PostgreSQL, auth) | Defined in `amplify.jsonc` and `migrations/`; not connected on the current live deployment | $0.00 within plan allowances when enabled |
-| Third-party paid APIs | None. Inspection uses Node HTTP(S) and Cheerio | $0.00 |
+| Third-party paid APIs | None. Inspection uses Node HTTP(S) and HTML Parser | $0.00 |
 | **Total** | | **$0.00/month within plan allowances** |
 
 These are expected costs within the Basic plan allowances, not measured billing data. AWS documents the Basic plan allowances and spend limits in [Amplify pricing](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).

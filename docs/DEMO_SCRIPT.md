@@ -1,3 +1,5 @@
+> **OBSOLETE.** This is the original demo script and is no longer used. The current demo is demo/pymepulse-demo-v4.mp4; use demo/youtube_v2.txt for the video title and description.
+
 # PymePulse — Demo Video Script (< 2 Minutes)
 
 **Target duration:** ~1 minute 45 seconds (strictly under the 3-minute limit)  

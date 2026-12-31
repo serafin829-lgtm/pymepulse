@@ -210,8 +210,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "Slow server response time (TTFB > 1.2s)",
       titleEs: "Respuesta de servidor lenta (TTFB > 1,2 s)",
       evidence: meta.ttfbMs + " ms TTFB",
-      impactEn: "Every extra second of load time drops local mobile conversions by ~7%.",
-      impactEs: "Cada segundo extra de carga reduce la conversión móvil local en ~7%.",
+      impactEn: "Slow loading makes mobile visitors wait and can cause them to leave before contacting the business.",
+      impactEs: "Una carga lenta hace esperar a los visitantes móviles y puede hacer que se vayan antes de contactar con el negocio.",
       conversionPenaltyPct: 12,
     });
   } else if (meta.ttfbMs > 600) {
@@ -406,8 +406,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "No clickable one-tap phone link (tel:)",
       titleEs: "Sin enlace directo de llamada móvil (tel:)",
       evidence: meta.detectedPhones.length ? "Phone found as plain text (" + meta.detectedPhones[0] + ") but not clickable" : "No tel: CTA detected",
-      impactEn: "Mobile users must copy-paste the number; up to 35% abandon before dialing.",
-      impactEs: "En móvil hay que copiar el número manualmente; hasta un 35% abandona antes de llamar.",
+      impactEn: "Mobile users must copy the number manually, which adds friction and can cause them to leave without calling.",
+      impactEs: "En móvil hay que copiar el número manualmente, lo que añade dificultad y puede hacer que se vayan sin llamar.",
       conversionPenaltyPct: 11,
     });
   } else {
