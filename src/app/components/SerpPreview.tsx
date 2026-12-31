@@ -32,7 +32,7 @@ export function SerpPreview({ report, locale }: SerpPreviewProps) {
       <div className="flex items-center justify-between gap-2 mb-4">
         <h3 className="text-sm font-medium text-[#F4F4F5] flex items-center gap-2">
           <Globe className="w-4 h-4 text-[#A1A1AA]" />
-          {locale === "es" ? "Vista en Google Search: Actual vs Optimizada" : "Google Search Snippet: Live vs Optimized"}
+          {locale === "es" ? "Vista previa en buscadores: Actual vs Optimizada" : "Search Snippet Preview: Live vs Optimized"}
         </h3>
         <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#71717A]">
           SERP · CTR IMPACT

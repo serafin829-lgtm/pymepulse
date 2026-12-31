@@ -1,0 +1,63 @@
+PymePulse — AWS Agent Toolkit: Amplify skill installation proof
+Recorded: 2026-12-31 12:45:58 CET (Europe/Madrid)
+Environment: Linux x86_64, isolated HOME with a Kiro configuration directory (~/.kiro) so the toolkit can detect a supported agent. No AWS credentials configured.
+
+$ aws --version
+aws-cli/2.44.11 Python/3.14.11 Linux/6.12.115+ exe/x86_64.debian.13
+
+$ aws sts get-caller-identity
+
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+exit=253
+
+$ aws agent-toolkit get-skill-metadata --skill-name aws-amplify --query "{name:name,skillVersion:skillVersion}"
+{
+    "name": "aws-amplify",
+    "skillVersion": "v3"
+}
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": []
+}
+
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify
+  Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.
+exit=0
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Kiro",
+            "name": "aws-amplify",
+            "path": "~/.kiro/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+
+$ ls ~/.kiro/skills/aws-amplify
+SKILL.md
+references
+
+$ ls ~/.kiro/skills/aws-amplify/references | wc -l
+98
+
+$ head -12 ~/.kiro/skills/aws-amplify/SKILL.md
+---
+name: aws-amplify
+description: >-
+  AWS Amplify, the default for deploying or hosting any website or web app on AWS.
+  Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt,
+  Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or
+  per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable,
+  Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to
+  an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`,
+  `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR
+  and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs,
+  domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend:
+
+$ sha256sum ~/.kiro/skills/aws-amplify/SKILL.md
+14ff3d0279a0b3cd783ef6f13881cd97fbfe05a9ff7fe2bf0679a6974cfff551  ~/.kiro/skills/aws-amplify/SKILL.md

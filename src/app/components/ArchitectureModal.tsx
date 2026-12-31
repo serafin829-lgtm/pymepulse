@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { Locale } from "@/lib/types";
 import { X, Layers, Database, Shield, Zap } from "lucide-react";
 
@@ -11,6 +11,15 @@ interface ArchitectureModalProps {
 }
 
 export function ArchitectureModal({ open, locale, onClose }: ArchitectureModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -33,6 +42,7 @@ export function ArchitectureModal({ open, locale, onClose }: ArchitectureModalPr
           <button
             type="button"
             onClick={onClose}
+            aria-label={locale === "es" ? "Cerrar" : "Close"}
             className="p-1.5 text-[#71717A] hover:text-[#F4F4F5] cursor-pointer"
           >
             <X className="w-4 h-4" />
