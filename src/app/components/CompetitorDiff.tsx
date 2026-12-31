@@ -13,7 +13,7 @@ interface CompetitorDiffProps {
 
 export function CompetitorDiff({ locale, primaryUrl, vertical }: CompetitorDiffProps) {
   const t = UI_COPY[locale];
-  const [compUrl, setCompUrl] = useState("https://kreativawebs.com");
+  const [compUrl, setCompUrl] = useState("https://competitor.example");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CompetitorComparison | null>(null);

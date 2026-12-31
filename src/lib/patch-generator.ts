@@ -46,23 +46,23 @@ export function generateCodePatches(
       titleEs: "Schema JSON-LD de Negocio Local",
       targetFile: "index.html / app/layout.tsx <head>",
       language: "json",
-      reasonEn: "Enables Google Maps & local pack rich snippets, boosting local CTR by 18–30%.",
-      reasonEs: "Activa resultados enriquecidos en Google Maps y búsquedas locales (+18-30% CTR).",
+      reasonEn: "Makes the business name, phone, service area and opening hours machine-readable for search engines and online maps.",
+      reasonEs: "Hace que el nombre, teléfono, zona de servicio y horario sean legibles para buscadores y mapas online.",
       code: "<script type=\"application/ld+json\">\n" + JSON.stringify(schemaObj, null, 2) + "\n</script>",
     });
   }
 
   if (failedIds.has("seo-title") || failedIds.has("seo-desc") || failedIds.has("seo-og") || failedIds.has("seo-viewport")) {
     const suggestedTitle = brandName + " | Local Specialists · Free Quote";
-    const suggestedDesc = brandName + ": trusted local service with fast response, transparent pricing, and direct WhatsApp or phone booking. Request your free quote today.";
+    const suggestedDesc = brandName + ": trusted local service with fast response, transparent pricing, and direct messaging or phone booking. Request your free quote today.";
     patches.push({
       id: "patch-meta",
       titleEn: "High-CTR SEO, Viewport & Open Graph Head Tags",
       titleEs: "Etiquetas SEO, Viewport y Open Graph de Alto CTR",
       targetFile: "index.html <head>",
       language: "html",
-      reasonEn: "Fixes mobile scaling, search snippet truncation, and WhatsApp/LinkedIn link previews.",
-      reasonEs: "Corrige el escalado móvil, el snippet de Google y la vista previa al compartir por WhatsApp.",
+      reasonEn: "Fixes mobile scaling, search snippet truncation, and link previews in messaging apps and social networks.",
+      reasonEs: "Corrige el escalado móvil, el fragmento en buscadores y la vista previa al compartir en apps de mensajería.",
       code: [
         '<meta name="viewport" content="width=device-width, initial-scale=1" />',
         "<title>" + suggestedTitle + "</title>",
@@ -77,20 +77,19 @@ export function generateCodePatches(
   }
 
   if (failedIds.has("conv-whatsapp") || failedIds.has("conv-phone")) {
-    const waDigits = cleanPhone.replace(/^\+/, "");
     const msg = encodeURIComponent("Hello, I would like to request information.");
     patches.push({
       id: "patch-cta",
-      titleEn: "Zero-JS Sticky Mobile Call & WhatsApp Bar",
-      titleEs: "Barra Móvil Fija de Llamada y WhatsApp (0 JS)",
+      titleEn: "Zero-JS Sticky Mobile Call & Messaging Bar",
+      titleEs: "Barra Móvil Fija de Llamada y Mensajería (0 JS)",
       targetFile: "footer.html / layout.tsx",
       language: "html",
-      reasonEn: "74% of local SMB visitors browse on mobile; one-tap WhatsApp & tel: CTAs recover lost leads immediately.",
-      reasonEs: "El 74% del tráfico local entra desde móvil; un toque a WhatsApp o llamada recupera leads al instante.",
+      reasonEn: "One-tap call and messaging buttons keep the contact option visible on mobile, so visitors can reach the business without searching for it.",
+      reasonEs: "Los botones de llamada y mensajería en un toque mantienen el contacto visible en el móvil, sin que el visitante tenga que buscarlo.",
       code: [
         '<div style="position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:9999;font-family:system-ui,sans-serif">',
         '  <a href="tel:' + cleanPhone + '" style="background:#111114;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.15)">Call Now</a>',
-        '  <a href="https://wa.me/' + waDigits + '?text=' + msg + '" target="_blank" rel="noopener noreferrer" style="background:#10B981;color:#052e16;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700">WhatsApp</a>',
+        '  <a href="sms:' + cleanPhone + '?body=' + msg + '" style="background:#10B981;color:#052e16;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700">Message</a>',
         '</div>',
       ].join("\n"),
     });

@@ -14,7 +14,7 @@ Walk down a street in Madrid, Valencia, or almost any European town and you will
 
 The owner of a small renovation company is the user I designed for. She gets most of her enquiries from people searching on a phone, and she has neither the time nor the budget to read an SEO report. Her website can fail her in ways she cannot see:
 
-1. **Mobile friction kills high-intent leads.** The phone number is plain text, so a visitor on a smartphone cannot tap to call, and there is no WhatsApp button.
+1. **Mobile friction kills high-intent leads.** The phone number is plain text, so a visitor on a smartphone cannot tap to call, and there is no messaging app button.
 2. **The business is hard to read for local search.** Without valid `LocalBusiness` JSON-LD structured data, opening hours, service area, and contact details are not machine-readable.
 3. **Legal pages are missing.** Under Spain's Law 34/2002 (LSSI-CE) and the EU GDPR, a commercial website must publish a legal notice (*Aviso Legal*), a privacy policy, and cookie information. Missing pages are a regulatory risk, not just a design detail.
 4. **Existing tools speak the wrong language.** Enterprise SEO suites are priced and written for marketers. A score of "62/100" or a "missing canonical tag" does not tell an owner what it costs her.
@@ -32,9 +32,9 @@ PymePulse is a **Next.js 15** application (App Router, TypeScript, Tailwind CSS 
 ![PymePulse architecture on AWS Amplify](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/architecture.svg)
 
 - **One configuration file.** `amplify.jsonc` sets the official Next.js adapter as the build command, declares the output directory `.amplify`, and configures the managed backend. Deployment is `aws amplifygen3 deploy` for preview and `aws amplifygen3 deploy --env production` for production.
-- **Server-side inspection.** `/api/audit` and `/api/compare` run in Amplify's Next.js server runtime. They measure real time to first byte, read TLS and HTTP security headers, parse JSON-LD, check the mobile viewport and image `alt` coverage, detect `tel:` and WhatsApp links and lead forms, and look for legal notice, privacy, and cookie links.
+- **Server-side inspection.** `/api/audit` and `/api/compare` run in Amplify's Next.js server runtime. They measure real time to first byte, read TLS and HTTP security headers, parse JSON-LD, check the mobile viewport and image `alt` coverage, detect `tel:` and messaging app links and lead forms, and look for legal notice, privacy, and cookie links.
 - **SSRF protection.** Before any request, the server resolves the hostname and refuses private, loopback, link-local, and reserved address ranges, including the IPv4 benchmark range. Only ports 80 and 443 are allowed, redirects are re-checked, responses are capped at 2 MB, and a timeout stops slow sites.
-- **Data model.** Two timestamped SQL migrations in `migrations/` define `industry_benchmarks`, `site_audits`, and `action_progress`, with row-level security enabled and no direct grants to browser roles. The server uses the Amplify backend client and signs requests with its IAM role, so there is no database password in the app. An HttpOnly, Secure, SameSite cookie separates each visitor's history.
+- **Data model.** Three timestamped SQL migrations in `migrations/` define `industry_benchmarks`, `site_audits`, and `action_progress`, with row-level security enabled and no direct grants to browser roles. The server uses the Amplify backend client and signs requests with its IAM role, so there is no database password in the app. An HttpOnly, Secure, SameSite cookie separates each visitor's history.
 - **Honest deployment note.** The public `/api/health` endpoint currently reports `storage: "local-json"` and `amplifyBackendConfigured: false`. The live demo therefore stores audit history with the built-in JSON fallback rather than the managed PostgreSQL backend. The schema, migrations, and server adapter for PostgreSQL are in the repository and are ready for the backend connection.
 
 ---
@@ -55,7 +55,23 @@ Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.
 
 The repository contains the real terminal capture, a rendered image of it, and the skill files the toolkit downloaded, in [`docs/skill-proof/`](https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof). A copy of the installed skill is also committed at `.kiro/skills/aws-amplify/`. No AWS credentials were created or used for the installation.
 
-The skill's guidance is written around Amplify Gen 3: `amplify.jsonc`, `aws amplifygen3`, the free Basic plan, managed Postgres, migrations, and row-level security. That is the structure of this repository: one `amplify.jsonc`, the Next.js adapter build, and timestamped SQL migrations.
+The skill was installed at 12:45 (Madrid time), after the first publication of the app at 11:33, so the installation alone did not shape the first version. The work below was done **after** the installation, following the installed skill's own files in the repository.
+
+**Which guidance was used**
+
+- `SKILL.md`, "Gen 3 or Gen 2: Decide First": the project root contains `amplify.jsonc`, so the skill classifies it as **Gen 3** and says "Never mix the two CLIs". For that reason the improvement stays on Gen 3 (managed PostgreSQL, SQL migrations, row-level security) and does not add a Gen 2 `amplify/` backend.
+- `SKILL.md`, Backend Rules 2 and 4: schema changes go in a **new** timestamped file in `migrations/`, an applied migration is never edited, and each table keeps row-level security and explicit grants.
+- `references/backend-migrations-create.md`: file names use a 14-digit UTC timestamp, and each file runs in one transaction.
+- `references/backend-postgres-best-practices.md`: index every foreign key column and every column used to filter rows.
+- `SKILL.md`, Security Considerations: privileged access stays server-side.
+
+**What changed because of it**
+
+- New migration `migrations/20261231121515_action_progress_owner_scope.sql` (created 31 Dec 2026, 13:15 Madrid time). It adds an `owner_id` column to `action_progress`, indexes `(owner_id, audit_id)` and the foreign key `audit_id`, keeps row-level security enabled, revokes browser roles and grants access only to `service_role`. The two earlier migrations were not edited.
+- New server route `/api/progress` (GET and PUT) saves and restores the ticked tasks of the 30-day plan for the visitor who owns that audit, identified by the existing HttpOnly cookie. Another visitor cannot read or change it.
+- `src/lib/storage.ts` writes plan progress to the managed backend when `AMPLIFY_BACKEND_URL` is present. If the backend is absent or a backend call fails, it uses a local JSON fallback, and audit saves now fall back the same way instead of being dropped.
+
+**Honest status.** The managed backend is still **not connected**: `/api/health` reports `storage: "local-json"` and `amplifyBackendConfigured: false`. This machine has no AWS credentials, and the skill's local backend stack needs Docker, which is not installed here, so the new migration has not been applied to a database. It was reviewed against the skill's migration rules. The feature that is live today is saved plan progress through the JSON fallback. Connecting the managed PostgreSQL backend and managed authentication remains planned.
 
 ![Terminal proof of the Amplify skill installation](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/skill-proof/terminal-output.png)
 
@@ -69,7 +85,7 @@ That changed the product in three ways:
 
 1. **Defects became euros.** Each defect carries a conversion-penalty weight. The revenue simulator combines those weights with monthly visitors, average ticket, and a baseline conversion rate for the chosen vertical. The result is a monthly and annual estimate the owner can challenge by moving the sliders.
 2. **The fix is shown, not described.** The search snippet preview puts the page's real `<title>` and meta description next to an optimized local version. In the 30-day plan, ticking a task updates the projected score and the recovered euros immediately. In the demo, completing three quick wins moves the projected score from 32 to 57.
-3. **The implementation gap disappeared.** Instead of ending with "add JSON-LD", PymePulse generates the JSON-LD, a mobile call and WhatsApp bar, security headers, and legal footer links, filled in for the scanned domain and ready to copy.
+3. **The implementation gap disappeared.** Instead of ending with "add JSON-LD", PymePulse generates the JSON-LD, a mobile call and messaging bar, security headers, and legal footer links, filled in for the scanned domain and ready to copy.
 
 ---
 

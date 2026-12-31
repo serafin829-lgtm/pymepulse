@@ -15,8 +15,8 @@ export function SerpPreview({ report, locale }: SerpPreviewProps) {
   const currentDesc =
     report.meta.description ||
     (locale === "es"
-      ? "Sin meta descripción configurada. Google mostrará texto aleatorio de tu web, reduciendo los clics locales."
-      : "No meta description configured. Google auto-generates random text snippets, reducing local click-through rate.");
+      ? "Sin meta descripción configurada. Los buscadores mostrarán texto aleatorio de tu web, reduciendo los clics locales."
+      : "No meta description configured. Search engines auto-generate random text snippets, reducing local click-through rate.");
 
   const improvedTitle =
     locale === "es"
@@ -24,8 +24,8 @@ export function SerpPreview({ report, locale }: SerpPreviewProps) {
       : `${brandName} | Local Specialists · Free Quote`;
   const improvedDesc =
     locale === "es"
-      ? `${brandName}: atención rápida en tu zona, precios transparentes y contacto directo por WhatsApp o teléfono. Solicita presupuesto sin compromiso.`
-      : `${brandName}: trusted local service with fast response, transparent pricing, and 1-tap WhatsApp or phone booking. Request your free quote today.`;
+      ? `${brandName}: atención rápida en tu zona, precios transparentes y contacto directo por mensajería o teléfono. Solicita presupuesto sin compromiso.`
+      : `${brandName}: trusted local service with fast response, transparent pricing, and 1-tap messaging or phone booking. Request your free quote today.`;
 
   return (
     <div className="bg-[#111114] border border-white/[0.08] p-5">
@@ -52,7 +52,7 @@ export function SerpPreview({ report, locale }: SerpPreviewProps) {
         <div className="bg-[#09090B] border border-emerald-500/25 p-4">
           <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-emerald-400 mb-2 flex items-center gap-1.5">
             <Sparkles className="w-3 h-3" />
-            {locale === "es" ? "Con Parche PymePulse (+18–30% CTR)" : "With PymePulse Patch (+18–30% CTR)"}
+            {locale === "es" ? "Con Parche PymePulse " : "With PymePulse Patch"}
           </div>
           <div className="text-[11px] text-[#71717A] font-mono truncate">
             {report.url} › {locale === "es" ? "presupuesto" : "quote"}
@@ -62,7 +62,7 @@ export function SerpPreview({ report, locale }: SerpPreviewProps) {
           <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-mono text-emerald-400/90">
             <span>★ LocalBusiness JSON-LD</span>
             <span>·</span>
-            <span>tel: & WhatsApp</span>
+            <span>tel: & messaging</span>
           </div>
         </div>
       </div>

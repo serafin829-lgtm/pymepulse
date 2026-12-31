@@ -27,7 +27,7 @@
   <text x="326" y="190" fill="#A1A1AA" font-size="11">• POST /api/audit (SSRF Guard + Cheerio)</text>
   <text x="326" y="210" fill="#A1A1AA" font-size="11">• Real HTTP TTFB, TLS &amp; Security Headers</text>
   <text x="326" y="230" fill="#A1A1AA" font-size="11">• LocalBusiness JSON-LD &amp; Meta Inspector</text>
-  <text x="326" y="250" fill="#A1A1AA" font-size="11">• Click-to-Call (tel:) &amp; WhatsApp Detector</text>
+  <text x="326" y="250" fill="#A1A1AA" font-size="11">• Click-to-Call (tel:) &amp; Messaging Detector</text>
   <text x="326" y="270" fill="#A1A1AA" font-size="11">• EU GDPR &amp; Spain LSSI-CE Legal Scanner</text>
   <text x="326" y="290" fill="#A1A1AA" font-size="11">• POST /api/compare (Competitor Diff)</text>
 
@@ -41,8 +41,8 @@
 
   <!-- Backend Box -->
   <rect x="658" y="115" width="262" height="106" fill="#111114" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
-  <text x="676" y="140" fill="#10B981" font-size="10" font-family="monospace">03 · AMPLIFY BACKEND (amplify.jsonc)</text>
-  <text x="676" y="162" fill="#F4F4F5" font-size="13" font-weight="600">PostgreSQL 17 + Better Auth</text>
+  <text x="676" y="140" fill="#10B981" font-size="10" font-family="monospace">03 · AMPLIFY BACKEND · PLANNED</text>
+  <text x="676" y="162" fill="#F4F4F5" font-size="13" font-weight="600">PostgreSQL 17 + managed authentication</text>
   <text x="676" y="182" fill="#A1A1AA" font-size="11">• SQL Migrations (migrations/*.sql)</text>
   <text x="676" y="200" fill="#A1A1AA" font-size="11">• Row-Level Security + PostgREST API</text>
 
@@ -55,5 +55,5 @@
   <!-- Footer bar -->
   <rect x="40" y="335" width="880" height="62" fill="#111114" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
   <text x="58" y="361" fill="#F4F4F5" font-size="11" font-family="monospace">Deploy: aws agent-toolkit add-skill --skill-name aws-amplify  →  aws amplifygen3 deploy  →  aws amplifygen3 deploy --env production</text>
-  <text x="58" y="382" fill="#71717A" font-size="11">Preview &amp; Production have isolated backends · Basic plan allowances apply</text>
+  <text x="58" y="382" fill="#71717A" font-size="11">Live app uses the JSON fallback · backend connection planned · Basic plan allowances apply</text>
 </svg>

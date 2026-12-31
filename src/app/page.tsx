@@ -30,8 +30,8 @@ type WorkspaceTab = "overview" | "plan" | "patches" | "compare";
 
 const QUICK_PRESETS: { label: string; tag: string; url: string; vertical: SmbVertical }[] = [
   { label: "example.com", tag: "High Leakage", url: "https://example.com", vertical: "home_services" },
-  { label: "kreativawebs.com", tag: "Optimized SMB", url: "https://kreativawebs.com", vertical: "b2b_services" },
-  { label: "aws.amazon.com", tag: "Enterprise", url: "https://aws.amazon.com", vertical: "b2b_services" },
+  { label: "competitor.example", tag: "Demo Competitor", url: "https://competitor.example", vertical: "home_services" },
+  { label: "example.org", tag: "Reference Site", url: "https://example.org", vertical: "b2b_services" },
 ];
 
 function buildMarkdownReport(report: AuditReport, locale: Locale): string {
@@ -164,6 +164,8 @@ export default function HomePage() {
         setVertical(data.vertical);
         setSimVisitors(data.revenue.monthlyVisitors);
         setSimTicket(data.revenue.avgTicketEur);
+        setCompletedActions(new Set());
+        void loadProgress(data.id);
         setActiveTab("overview");
       }
     } catch {
@@ -184,12 +186,29 @@ export default function HomePage() {
   };
 
   const toggleAction = (id: string) => {
-    setCompletedActions((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    const next = new Set(completedActions);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setCompletedActions(next);
+    if (report) {
+      // Saved privately for this visitor (Amplify backend when connected, local fallback otherwise).
+      fetch("/api/progress", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ auditId: report.id, completed: [...next] }),
+      }).catch(() => undefined);
+    }
+  };
+
+  const loadProgress = async (auditId: string) => {
+    try {
+      const res = await fetch(`/api/progress?auditId=${encodeURIComponent(auditId)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.completed)) setCompletedActions(new Set<string>(data.completed));
+    } catch {
+      // Progress is optional; the plan still works without it.
+    }
   };
 
   const filteredSignals = report
@@ -626,8 +645,8 @@ export default function HomePage() {
                 title: locale === "es" ? "Inspección HTTP y DOM en Vivo" : "Live HTTP & DOM Inspection",
                 desc:
                   locale === "es"
-                    ? "Mide TTFB real, cabeceras de seguridad, Schema LocalBusiness, botones de llamada/WhatsApp y avisos legales RGPD/LSSI-CE."
-                    : "Measures real TTFB, security headers, LocalBusiness JSON-LD, click-to-call/WhatsApp CTAs, and EU GDPR/LSSI compliance.",
+                    ? "Mide TTFB real, cabeceras de seguridad, Schema LocalBusiness, botones de llamada/mensajería y avisos legales RGPD/LSSI-CE."
+                    : "Measures real TTFB, security headers, LocalBusiness JSON-LD, click-to-call/messaging CTAs, and EU GDPR/LSSI compliance.",
               },
               {
                 num: "02",
@@ -642,8 +661,8 @@ export default function HomePage() {
                 title: locale === "es" ? "Parches Listos para Pegar" : "Copy-Paste Code Patches",
                 desc:
                   locale === "es"
-                    ? "Genera JSON-LD, barra fija de WhatsApp, cabeceras AWS Amplify y pie legal LSSI-CE personalizados al dominio."
-                    : "Generates domain-tailored JSON-LD, zero-JS WhatsApp bar, AWS Amplify headers, and EU legal footer snippets.",
+                    ? "Genera JSON-LD, barra fija de mensajería, cabeceras AWS Amplify y pie legal LSSI-CE personalizados al dominio."
+                    : "Generates domain-tailored JSON-LD, zero-JS messaging bar, AWS Amplify headers, and EU legal footer snippets.",
               },
             ].map((card) => (
               <div key={card.num} className="bg-[#111114] border border-white/[0.08] p-5">

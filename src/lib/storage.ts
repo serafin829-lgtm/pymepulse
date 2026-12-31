@@ -60,6 +60,19 @@ let localQueue: Promise<void> = Promise.resolve();
 
 export async function saveAuditReport(report: AuditReport, owner: string): Promise<void> {
   if (hasAmplifyBackend()) {
+    try {
+      await saveAuditToBackend(report, owner);
+      return;
+    } catch (err) {
+      // Keep the audit (and its plan progress) available through the local JSON fallback.
+      console.error("Amplify database write failed, using local fallback:", err);
+    }
+  }
+  await saveAuditLocally(report, owner);
+}
+
+async function saveAuditToBackend(report: AuditReport, owner: string): Promise<void> {
+  {
     const { error } = await admin().from("site_audits").insert({
       id: report.id,
       owner_id: owner,
@@ -80,7 +93,9 @@ export async function saveAuditReport(report: AuditReport, owner: string): Promi
     if (error) throw new Error("Amplify database write failed: " + error.message);
     return;
   }
+}
 
+async function saveAuditLocally(report: AuditReport, owner: string): Promise<void> {
   const write = localQueue.then(async () => {
     const rows = await readLocal();
     const own = rows.filter((r) => r.owner === owner);
@@ -144,4 +159,112 @@ export async function getAuditById(id: string, owner: string): Promise<AuditRepo
     return data ? ((data as { report_json: AuditReport }).report_json) : null;
   }
   return (await readLocal()).find((r) => r.owner === owner && r.report.id === id)?.report ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// 30-day action plan progress, private to each visitor.
+// Uses the Amplify managed backend when AMPLIFY_BACKEND_URL is present;
+// otherwise (and if the backend call fails) uses the local JSON fallback.
+// ---------------------------------------------------------------------------
+
+const PROGRESS_FILE = path.join(DATA_DIR, "progress.json");
+type ProgressRow = { owner: string; auditId: string; completed: string[] };
+
+async function readProgress(): Promise<ProgressRow[]> {
+  try {
+    const parsed = JSON.parse(await fs.readFile(PROGRESS_FILE, "utf8"));
+    return Array.isArray(parsed)
+      ? (parsed as ProgressRow[]).filter((r) => r && r.owner && r.auditId && Array.isArray(r.completed))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+let progressQueue: Promise<void> = Promise.resolve();
+
+async function ownsAuditLocally(auditId: string, owner: string): Promise<boolean> {
+  return (await readLocal()).some((r) => r.owner === owner && r.report.id === auditId);
+}
+
+async function ownsAudit(auditId: string, owner: string): Promise<boolean> {
+  if (hasAmplifyBackend()) {
+    try {
+      const { data, error } = await admin()
+        .from("site_audits")
+        .select("id")
+        .eq("id", auditId)
+        .eq("owner_id", owner)
+        .maybeSingle();
+      if (!error && data) return true;
+    } catch {
+      // fall through to the local copy
+    }
+  }
+  return ownsAuditLocally(auditId, owner);
+}
+
+async function readLocalProgress(auditId: string, owner: string): Promise<string[]> {
+  return (await readProgress()).find((r) => r.owner === owner && r.auditId === auditId)?.completed ?? [];
+}
+
+async function writeLocalProgress(auditId: string, owner: string, completed: string[]): Promise<void> {
+  const write = progressQueue.then(async () => {
+    const rows = (await readProgress()).filter((r) => !(r.owner === owner && r.auditId === auditId));
+    rows.unshift({ owner, auditId, completed });
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(PROGRESS_FILE, JSON.stringify(rows.slice(0, 600)), "utf8");
+  });
+  progressQueue = write.catch(() => undefined);
+  await write;
+}
+
+export async function getActionProgress(auditId: string, owner: string): Promise<string[] | null> {
+  if (!(await ownsAudit(auditId, owner))) return null;
+  if (hasAmplifyBackend()) {
+    try {
+      const { data, error } = await admin()
+        .from("action_progress")
+        .select("action_id")
+        .eq("audit_id", auditId)
+        .eq("owner_id", owner)
+        .eq("completed", true);
+      if (!error) return ((data ?? []) as { action_id: string }[]).map((r) => r.action_id);
+    } catch {
+      // fall through to the local copy
+    }
+  }
+  return readLocalProgress(auditId, owner);
+}
+
+export async function saveActionProgress(
+  auditId: string,
+  owner: string,
+  completed: string[]
+): Promise<"amplify-postgresql" | "local-json" | null> {
+  if (!(await ownsAudit(auditId, owner))) return null;
+  if (hasAmplifyBackend()) {
+    try {
+      const client = admin();
+      const del = await client.from("action_progress").delete().eq("audit_id", auditId).eq("owner_id", owner);
+      if (del.error) throw new Error(del.error.message);
+      if (completed.length) {
+        const ins = await client.from("action_progress").insert(
+          completed.map((action_id) => ({
+            audit_id: auditId,
+            action_id,
+            owner_id: owner,
+            completed: true,
+            completed_at: new Date().toISOString(),
+          }))
+        );
+        if (ins.error) throw new Error(ins.error.message);
+      }
+      return "amplify-postgresql";
+    } catch (err) {
+      console.error("Amplify progress write failed, using local fallback:", err);
+    }
+  }
+  await writeLocalProgress(auditId, owner, completed);
+  return "local-json";
 }

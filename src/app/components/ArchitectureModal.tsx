@@ -35,8 +35,8 @@ export function ArchitectureModal({ open, locale, onClose }: ArchitectureModalPr
             </h2>
             <p className="text-xs text-[#71717A] mt-0.5">
               {locale === "es"
-                ? "Despliegue en 1 comando · Plan Basic Gratuito ($0/mes)"
-                : "One-command deploy · Amplify Free Basic Plan ($0/month)"}
+                ? "Despliegue desde Git · Plan Basic Gratuito ($0/mes, dentro de sus límites)"
+                : "Git-based deploy · Amplify Free Basic Plan ($0/month within allowances)"}
             </p>
           </div>
           <button
@@ -53,27 +53,46 @@ export function ArchitectureModal({ open, locale, onClose }: ArchitectureModalPr
           {[
             {
               icon: Zap,
-              title: "Next.js 15 SSR + Edge CDN",
+              status: locale === "es" ? "En producción" : "Live",
+              live: true,
+              title: "Next.js 15 SSR on AWS Amplify",
               desc: "Server-side HTTP/DOM inspection route handlers (/api/audit, /api/compare) with protection against requests to private networks.",
             },
             {
+              icon: Layers,
+              status: locale === "es" ? "En producción" : "Live",
+              live: true,
+              title: "Private per-visitor history",
+              desc: "An HttpOnly, Secure, SameSite cookie separates each visitor's audit history and saved 30-day plan progress.",
+            },
+            {
               icon: Database,
+              status: locale === "es" ? "Planificado" : "Planned",
+              live: false,
               title: "Managed PostgreSQL 17 + RLS",
-              desc: "SQL migrations and a private Data API accessed by signed server requests. Local development uses a JSON file.",
+              desc: "Schema and migrations are ready in migrations/. The live deployment uses the built-in JSON fallback until the backend is connected.",
             },
             {
               icon: Shield,
-              title: "Managed Better Auth",
-              desc: "Email and password authentication is provisioned in amplify.jsonc. Audits are available without signing in.",
-            },
-            {
-              icon: Layers,
-              title: "Zero-Cost Monthly Profile",
-              desc: "$0/month on the Amplify Basic plan, within its monthly allowances. No third-party paid APIs.",
+              status: locale === "es" ? "Planificado" : "Planned",
+              live: false,
+              title: "Managed authentication",
+              desc: "Email and password sign-in is declared in amplify.jsonc for saved accounts. Audits work today without signing in.",
             },
           ].map((card) => (
             <div key={card.title} className="bg-[#09090B] border border-white/[0.08] p-3.5">
-              <card.icon className="w-4 h-4 text-emerald-400 mb-2" />
+              <div className="flex items-center justify-between mb-2">
+                <card.icon className="w-4 h-4 text-emerald-400" />
+                <span
+                  className={`font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 border ${
+                    card.live
+                      ? "text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
+                      : "text-amber-400 border-amber-500/30 bg-amber-500/10"
+                  }`}
+                >
+                  {card.status}
+                </span>
+              </div>
               <div className="text-xs font-medium text-[#F4F4F5]">{card.title}</div>
               <p className="text-[11px] text-[#A1A1AA] mt-1 leading-relaxed">{card.desc}</p>
             </div>
@@ -81,7 +100,7 @@ export function ArchitectureModal({ open, locale, onClose }: ArchitectureModalPr
         </div>
 
         <div className="bg-[#09090B] border border-white/[0.08] p-3.5 font-mono text-[11px] text-[#D4D4D8]">
-          <div className="text-[#71717A] mb-1.5"># Deploy via AWS Agent Toolkit + Amplify Skill</div>
+          <div className="text-[#71717A] mb-1.5"># Deploy on AWS Amplify (Git push to main, or CLI)</div>
           <div>$ aws agent-toolkit add-skill --skill-name aws-amplify</div>
           <div>$ aws amplifygen3 deploy</div>
           <div>$ aws amplifygen3 deploy --env production</div>

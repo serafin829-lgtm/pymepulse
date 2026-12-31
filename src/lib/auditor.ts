@@ -34,7 +34,7 @@ export function normalizeAndValidateUrl(rawUrl: string): URL {
   try {
     parsed = new URL(withProtocol);
   } catch {
-    throw new Error("Invalid URL format. Example: https://kreativawebs.com");
+    throw new Error("Invalid URL format. Example: https://example.com");
   }
   if (!["http:", "https:"].includes(parsed.protocol)) {
     throw new Error("Only http:// and https:// URLs are supported.");
@@ -50,7 +50,7 @@ export function normalizeAndValidateUrl(rawUrl: string): URL {
   return parsed;
 }
 
-function extractMetaFromHtml(
+export function extractMetaFromHtml(
   html: string,
   finalUrl: string,
   httpStatus: number,
@@ -121,7 +121,9 @@ function extractMetaFromHtml(
   const fullTextLower = (bodyText + " " + allLinkTexts + " " + allHrefs.join(" ")).toLowerCase();
 
   const hasPhoneLink = allHrefs.some((h) => h.startsWith("tel:"));
-  const hasWhatsAppLink = allHrefs.some((h) => h.includes("wa.me") || h.includes("whatsapp.com"));
+  const hasWhatsAppLink = allHrefs.some(
+    (h) => h.includes("wa.me") || h.includes("whatsapp.com") || h.startsWith("sms:") || h.includes("api.whatsapp.com")
+  );
   const hasForm = $("form").length > 0;
 
   const hasLegalNotice = /aviso[-\s]?legal|legal[-\s]?notice|imprint|impressum|condiciones/i.test(fullTextLower);
@@ -193,7 +195,7 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "HTTPS TLS encryption active",
       titleEs: "Cifrado HTTPS TLS activo",
       evidence: "HTTP " + meta.httpStatus + " over TLS",
-      impactEn: "Builds baseline visitor trust and satisfies Google ranking signals.",
+      impactEn: "Builds baseline visitor trust and helps search engines confirm the site is secure.",
       impactEs: "Transmite confianza básica y cumple requisitos de posicionamiento.",
       conversionPenaltyPct: 0,
     });
@@ -277,8 +279,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: meta.title ? "Title tag length outside optimal 15–68 char window" : "Missing <title> tag",
       titleEs: meta.title ? "Etiqueta <title> fuera del rango óptimo (15–68 caracteres)" : "Falta la etiqueta <title>",
       evidence: meta.title ? '"' + meta.title.slice(0, 60) + '" (' + meta.title.length + " chars)" : "Empty title",
-      impactEn: "Weak or truncated titles lose clicks on Google local search results.",
-      impactEs: "Títulos débiles o cortados pierden clics en los resultados locales de Google.",
+      impactEn: "Weak or truncated titles lose clicks in local search engine results.",
+      impactEs: "Títulos débiles o cortados pierden clics en los resultados de búsqueda locales.",
       conversionPenaltyPct: 5,
     });
   } else {
@@ -289,8 +291,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "Well-sized SEO title tag",
       titleEs: "Etiqueta <title> bien dimensionada",
       evidence: '"' + meta.title + '" (' + meta.title.length + " chars)",
-      impactEn: "Displays cleanly in Google SERPs without truncation.",
-      impactEs: "Se muestra limpia en Google sin recortes.",
+      impactEn: "Displays cleanly in search engine results without truncation.",
+      impactEs: "Se muestra limpia en los buscadores sin recortes.",
       conversionPenaltyPct: 0,
     });
   }
@@ -304,8 +306,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "Missing or weak meta description",
       titleEs: "Meta descripción ausente o demasiado corta",
       evidence: meta.description ? meta.description.length + " chars" : "No meta description tag",
-      impactEn: "Google auto-generates random snippets, hurting click-through rate from local searchers.",
-      impactEs: "Google genera fragmentos aleatorios, reduciendo el CTR desde búsquedas locales.",
+      impactEn: "Search engines auto-generate random snippets, hurting click-through rate from local searchers.",
+      impactEs: "Los buscadores generan fragmentos aleatorios, reduciendo el CTR desde búsquedas locales.",
       conversionPenaltyPct: 6,
     });
   } else {
@@ -316,8 +318,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "Meta description configured",
       titleEs: "Meta descripción configurada",
       evidence: meta.description.length + " chars",
-      impactEn: "Controls how the business value proposition appears in Google.",
-      impactEs: "Controla cómo aparece la propuesta de valor del negocio en Google.",
+      impactEn: "Controls how the business value proposition appears in search results.",
+      impactEs: "Controla cómo aparece la propuesta de valor del negocio en los buscadores.",
       conversionPenaltyPct: 0,
     });
   }
@@ -331,8 +333,8 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEn: "Missing LocalBusiness JSON-LD structured data",
       titleEs: "Sin datos estructurados LocalBusiness (JSON-LD)",
       evidence: meta.schemaTypes.length ? "Found only: " + meta.schemaTypes.join(", ") : "0 JSON-LD schemas found",
-      impactEn: "Google and AI search assistants cannot verify hours, service area, or phone directly.",
-      impactEs: "Google y buscadores IA no pueden verificar horarios, zona de servicio ni teléfono.",
+      impactEn: "Search engines and AI search assistants cannot verify hours, service area, or phone directly.",
+      impactEs: "Los buscadores y asistentes de búsqueda con IA no pueden verificar horarios, zona de servicio ni teléfono.",
       conversionPenaltyPct: 9,
     });
   } else {
@@ -356,10 +358,10 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       pillar: "seo",
       severity: "warning",
       titleEn: "Missing Open Graph social preview tags",
-      titleEs: "Faltan etiquetas Open Graph (WhatsApp/Redes)",
+      titleEs: "Faltan etiquetas Open Graph (apps de mensajería y redes sociales)",
       evidence: "No og:title tag found",
-      impactEn: "Links shared on WhatsApp look bare, reducing referral trust.",
-      impactEs: "Al compartir el enlace por WhatsApp aparece sin tarjeta visual, restando confianza.",
+      impactEn: "Links shared in messaging apps look bare, reducing referral trust.",
+      impactEs: "Al compartir el enlace por una app de mensajería aparece sin tarjeta visual, restando confianza.",
       conversionPenaltyPct: 3,
     });
   }
@@ -389,7 +391,7 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       titleEs: "Imágenes sin texto alternativo (alt)",
       evidence: meta.imagesWithoutAlt + " of " + meta.imageCount + " images lack alt text",
       impactEn: "Hurts WCAG accessibility and local image search visibility.",
-      impactEs: "Perjudica la accesibilidad WCAG y el posicionamiento en Google Imágenes.",
+      impactEs: "Perjudica la accesibilidad WCAG y la aparición en la búsqueda de imágenes.",
       conversionPenaltyPct: 2,
     });
   }
@@ -428,11 +430,11 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       id: "conv-whatsapp",
       pillar: "conversion",
       severity: "critical",
-      titleEn: "No WhatsApp instant-chat CTA detected",
-      titleEs: "Sin botón de contacto rápido por WhatsApp",
-      evidence: "No wa.me or whatsapp.com link found",
-      impactEn: "In Spain & Europe, WhatsApp is the #1 SMB inquiry channel; missing it leaks after-hours leads.",
-      impactEs: "En España es el canal nº1 de consulta a pymes; sin él se pierden clientes fuera de horario.",
+      titleEn: "No instant messaging app CTA detected",
+      titleEs: "Sin botón de contacto rápido por app de mensajería",
+      evidence: "No messaging app link found",
+      impactEn: "Without a one-tap messaging option, visitors who prefer to write instead of call can leave without making contact, especially after hours.",
+      impactEs: "Sin una opción de mensajería en un toque, quien prefiere escribir en vez de llamar puede irse sin contactar, sobre todo fuera de horario.",
       conversionPenaltyPct: 10,
     });
   } else {
@@ -440,9 +442,9 @@ function evaluateSignals(meta: ExtractedSiteMeta): {
       id: "conv-whatsapp",
       pillar: "conversion",
       severity: "pass",
-      titleEn: "WhatsApp direct-messaging CTA active",
-      titleEs: "Botón de WhatsApp directo activo",
-      evidence: "WhatsApp link detected in DOM",
+      titleEn: "Direct messaging app CTA active",
+      titleEs: "Botón directo de app de mensajería activo",
+      evidence: "Messaging app link detected in DOM",
       impactEn: "Captures warm inquiries 24/7 with minimal friction.",
       impactEs: "Capta consultas cualificadas 24/7 con fricción mínima.",
       conversionPenaltyPct: 0,
@@ -616,15 +618,15 @@ function buildActionPlan(signals: AuditSignal[], monthlyLeakEur: number): Action
       pillar: "conversion",
       priority: "P0",
       effortMinutes: 15,
-      titleEn: "Deploy zero-JS WhatsApp quick-quote button",
-      titleEs: "Desplegar botón de WhatsApp directo sin scripts pesados",
+      titleEn: "Deploy zero-JS messaging app quick-quote button",
+      titleEs: "Desplegar botón directo de app de mensajería sin scripts pesados",
       stepsEn: [
-        "Paste the generated wa.me snippet with a pre-filled inquiry message.",
-        "Configure WhatsApp Business auto-greeting for after-hours leads.",
+        "Paste the generated messaging button snippet with a pre-filled inquiry message.",
+        "Configure an automatic greeting in your messaging app for after-hours leads.",
       ],
       stepsEs: [
-        "Pega el bloque wa.me generado con mensaje pre-rellenado.",
-        "Configura mensaje de bienvenida en WhatsApp Business fuera de horario.",
+        "Pega el botón de mensajería generado con mensaje pre-rellenado.",
+        "Configura un mensaje de bienvenida en tu app de mensajería fuera de horario.",
       ],
     },
     "seo-schema": {
@@ -636,11 +638,11 @@ function buildActionPlan(signals: AuditSignal[], monthlyLeakEur: number): Action
       titleEs: "Inyectar Schema JSON-LD de Negocio Local",
       stepsEn: [
         "Copy the generated JSON-LD block into <head>.",
-        "Validate with Google Rich Results Test and link to Google Business Profile.",
+        "Validate with a structured data validator and link it from your local business listing.",
       ],
       stepsEs: [
         "Copia el bloque JSON-LD generado dentro de <head>.",
-        "Valídalo en Google Rich Results Test y enlázalo con tu ficha de Google.",
+        "Valídalo con un validador de datos estructurados y enlázalo desde tu ficha de negocio local.",
       ],
     },
     "seo-desc": {
@@ -715,11 +717,11 @@ function buildActionPlan(signals: AuditSignal[], monthlyLeakEur: number): Action
       titleEn: "Add a 3-field high-converting quote request form above the fold",
       titleEs: "Añadir formulario de presupuesto de 3 campos en la portada",
       stepsEn: [
-        "Ask only Name, Phone/WhatsApp, and Service Needed to maximize completion.",
+        "Ask only Name, Phone or messaging contact, and Service Needed to maximize completion.",
         "Add a GDPR checkbox linking directly to /politica-de-privacidad.",
       ],
       stepsEs: [
-        "Pide solo Nombre, Teléfono/WhatsApp y Servicio para maximizar envíos.",
+        "Pide solo Nombre, Teléfono o contacto de mensajería, y Servicio para maximizar envíos.",
         "Incluye casilla RGPD enlazada a /politica-de-privacidad.",
       ],
     },
@@ -743,14 +745,14 @@ function buildActionPlan(signals: AuditSignal[], monthlyLeakEur: number): Action
     priority: "P2",
     effortMinutes: 20,
     estimatedMonthlyRecoveryEur: Math.max(75, Math.round(monthlyLeakEur * 0.12)),
-    titleEn: "Schedule monthly Competitor Diff & Google Business Profile sync",
-    titleEs: "Programar comparativa mensual frente a competidores y ficha Google",
+    titleEn: "Schedule monthly Competitor Diff & local business listing review",
+    titleEs: "Programar comparativa mensual frente a competidores y revisión de la ficha de negocio local",
     stepsEn: [
-      "Run PymePulse Competitor Diff against your top 2 local Google Maps rivals.",
+      "Run PymePulse Competitor Diff against your top 2 local rivals on online maps.",
       "Track score improvements and monthly lead recovery over time.",
     ],
     stepsEs: [
-      "Ejecuta la Comparativa de PymePulse contra tus 2 rivales locales de Google Maps.",
+      "Ejecuta la Comparativa de PymePulse contra tus 2 rivales locales en los mapas online.",
       "Mide la evolución de puntuación y leads recuperados mes a mes.",
     ],
   });
@@ -765,7 +767,9 @@ export async function runSiteAudit(
   customTicketEur?: number
 ): Promise<AuditReport> {
   const parsed = normalizeAndValidateUrl(rawUrl);
-  const benchmark = VERTICAL_BENCHMARKS[vertical] || VERTICAL_BENCHMARKS.home_services;
+  if ([DEMO_COMPETITOR_HOST, "www." + DEMO_COMPETITOR_HOST].includes(parsed.hostname.toLowerCase())) {
+    return runDemoCompetitorAudit(parsed, vertical, customVisitors, customTicketEur);
+  }
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 9000);
@@ -784,6 +788,67 @@ export async function runSiteAudit(
     clearTimeout(timeout);
   }
 
+  return buildReport(parsed, vertical, meta, scanMode, scanNote, customVisitors, customTicketEur);
+}
+
+export const DEMO_COMPETITOR_HOST = "competitor.example";
+
+// competitor.example is a reserved name (RFC 2606) that never resolves.
+// PymePulse scores a built-in sample page for it and labels the result as a demo sample.
+const DEMO_COMPETITOR_HTML = `<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reformas Demo Rival | Reformas integrales en Madrid</title>
+  <meta name="description" content="Reformas integrales de cocinas y baños en Madrid. Presupuesto cerrado en 48 horas, garantía por escrito y visita gratuita." />
+  <link rel="canonical" href="https://competitor.example/" />
+  <meta property="og:title" content="Reformas Demo Rival" />
+  <meta property="og:description" content="Reformas integrales en Madrid con presupuesto cerrado." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Reformas Demo Rival","url":"https://competitor.example/","telephone":"+34 910 000 000","areaServed":"Madrid"}</script>
+</head>
+<body>
+  <header><a href="tel:+34910000000">910 000 000</a> <a href="sms:+34910000000">Escríbenos</a></header>
+  <main>
+    <h1>Reformas integrales en Madrid</h1>
+    <p>Cocinas, baños y viviendas completas con presupuesto cerrado, plazos por escrito y garantía de dos años. Nuestro equipo visita tu casa sin coste y te entrega un plan de obra detallado antes de empezar.</p>
+    <p>Trabajamos con materiales de primeras marcas, protegemos la vivienda durante la obra y limpiamos al terminar. Pide tu visita gratuita hoy mismo y compara nuestro presupuesto con total tranquilidad.</p>
+    <img src="/cocina.jpg" alt="Cocina reformada con isla central" />
+    <img src="/bano.jpg" alt="Baño reformado con ducha a ras de suelo" />
+    <form action="/presupuesto" method="post"><label>Nombre <input name="nombre" /></label><label>Teléfono <input name="telefono" /></label><button>Pedir presupuesto</button></form>
+  </main>
+  <footer><a href="/aviso-legal">Aviso Legal</a> <a href="/politica-de-privacidad">Política de Privacidad</a> <a href="/politica-de-cookies">Política de Cookies</a></footer>
+</body>
+</html>`;
+
+function runDemoCompetitorAudit(
+  parsed: URL,
+  vertical: SmbVertical,
+  customVisitors?: number,
+  customTicketEur?: number
+): AuditReport {
+  const headers = new Headers({
+    "content-type": "text/html; charset=utf-8",
+    "strict-transport-security": "max-age=63072000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN",
+  });
+  const meta = extractMetaFromHtml(DEMO_COMPETITOR_HTML, "https://competitor.example/", 200, 180, headers);
+  const note =
+    "Demo sample: competitor.example is a reserved name that does not exist on the internet. Scores come from a built-in sample page of a well-optimized local business.";
+  return buildReport(parsed, vertical, meta, "snapshot", note, customVisitors, customTicketEur);
+}
+
+function buildReport(
+  parsed: URL,
+  vertical: SmbVertical,
+  meta: ExtractedSiteMeta,
+  scanMode: "live" | "snapshot",
+  scanNote: string | undefined,
+  customVisitors?: number,
+  customTicketEur?: number
+): AuditReport {
+  const benchmark = VERTICAL_BENCHMARKS[vertical] || VERTICAL_BENCHMARKS.home_services;
   const { signals, scores } = evaluateSignals(meta);
 
   const monthlyVisitors = customVisitors && customVisitors > 0 ? customVisitors : benchmark.avgMonthlyVisitors;
@@ -872,16 +937,16 @@ export async function compareWithCompetitor(
     winningAdvantagesEn.push("You have LocalBusiness JSON-LD schema while competitor does not");
     winningAdvantagesEs.push("Tienes Schema LocalBusiness y tu competidor no");
   } else if (!primary.meta.hasLocalBusinessSchema && competitor.meta.hasLocalBusinessSchema) {
-    gapsToCloseEn.push("Competitor uses LocalBusiness JSON-LD structured data for Google Maps authority");
-    gapsToCloseEs.push("El competidor usa datos estructurados LocalBusiness para dominar Google Maps");
+    gapsToCloseEn.push("Competitor uses LocalBusiness JSON-LD structured data for local search visibility");
+    gapsToCloseEs.push("El competidor usa datos estructurados LocalBusiness para ganar visibilidad en búsquedas locales");
   }
 
   if (primary.meta.hasWhatsAppLink && !competitor.meta.hasWhatsAppLink) {
-    winningAdvantagesEn.push("Direct WhatsApp lead capture beats competitor's slower contact flow");
-    winningAdvantagesEs.push("Tu botón directo de WhatsApp supera el contacto más lento del competidor");
+    winningAdvantagesEn.push("Direct messaging lead capture beats competitor's slower contact flow");
+    winningAdvantagesEs.push("Tu botón directo de mensajería supera el contacto más lento del competidor");
   } else if (!primary.meta.hasWhatsAppLink && competitor.meta.hasWhatsAppLink) {
-    gapsToCloseEn.push("Competitor offers 1-tap WhatsApp chat; add the generated WhatsApp bar immediately");
-    gapsToCloseEs.push("El competidor ofrece WhatsApp en 1 toque; instala el parche generado hoy mismo");
+    gapsToCloseEn.push("Competitor offers 1-tap messaging chat; add the generated messaging bar immediately");
+    gapsToCloseEs.push("El competidor ofrece mensajería en 1 toque; instala el parche generado hoy mismo");
   }
 
   if (pillarDeltas.compliance > 0) {

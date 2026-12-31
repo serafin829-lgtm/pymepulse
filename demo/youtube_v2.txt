@@ -6,7 +6,7 @@ DESCRIPTION:
 
 This is my entry for the AWS Amplify Your Ideas competition, in the Commercial Potential category (#commercial-potential).
 
-PymePulse audits any local small-business website live and turns invisible defects — a phone number that can't be tapped, no WhatsApp button, missing LocalBusiness structured data, missing EU/Spain legal pages — into estimated lost leads and euros per month, a 30-day action plan, a competitor comparison, and copy-paste code fixes. English and Spanish.
+PymePulse audits any local small-business website live and turns invisible defects — a phone number that can't be tapped, no messaging app button, missing LocalBusiness structured data, missing EU/Spain legal pages — into estimated lost leads and euros per month, a 30-day action plan, a competitor comparison, and copy-paste code fixes. English and Spanish.
 
 Live app (AWS Amplify): https://main.d2gd3oggr9vyv8.amplifyapp.com
 GitHub repo (MIT): https://github.com/serafin829-lgtm/pymepulse

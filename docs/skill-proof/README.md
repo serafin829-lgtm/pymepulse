@@ -25,3 +25,26 @@ Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.
 - The toolkit installs skills only into the configuration directory of a supported AI coding agent. The first attempt, on a machine with no agent configuration directory, returned `No supported AI coding agents found.` A Kiro configuration directory (`~/.kiro`) was created in an isolated home directory, and the command then installed the skill.
 - No AWS credentials or access keys were created or used. Skill download does not require credentials.
 - The skill documents Amplify Gen 3 (`amplify.jsonc`, `aws amplifygen3 deploy`), which is the deployment model used by this repository.
+
+## Use of the skill after installation
+
+The skill was installed on 31 Dec 2026 at 12:45 (Madrid time). The app had first been published at 11:33 the same day, so the installation by itself is not evidence that the skill guided the build. The changes below were made after 12:45, using the installed skill files.
+
+| When (Madrid time, 31 Dec 2026) | What |
+| --- | --- |
+| 11:33 | First publication of PymePulse (commit `41a0039`). |
+| 12:45 | `aws agent-toolkit add-skill --skill-name aws-amplify` installed aws-amplify v3. |
+| 13:15 | New migration `migrations/20261231121515_action_progress_owner_scope.sql` written (file name uses the UTC timestamp, 12:15 UTC). |
+| After 13:15 | `/api/progress` route, storage fallback and saved 30-day plan progress committed. The commit hash and time are in the git history. |
+
+Guidance followed:
+
+1. `SKILL.md`, "Gen 3 or Gen 2: Decide First": `amplify.jsonc` is present, so the project is Gen 3, and the skill says never to mix the two CLIs. The backend work therefore uses Gen 3 migrations, not a Gen 2 `amplify/` folder.
+2. `SKILL.md`, Backend Rules 2 and 4: schema changes are new files in `migrations/`; applied migrations are not edited; tables keep row-level security and grants.
+3. `references/backend-migrations-create.md`: 14-digit UTC timestamp file names.
+4. `references/backend-postgres-best-practices.md`: index foreign key columns and columns used for filtering.
+5. `SKILL.md`, Security Considerations: privileged data access stays on the server.
+
+Result: saved 30-day plan progress per visitor, stored server-side and private to the visitor's HttpOnly cookie. With the managed backend connected it uses the `action_progress` table; until then it uses the local JSON fallback.
+
+Limits, stated honestly: there are no AWS credentials on the machine used, and the skill's local stack requires Docker, which is not installed. The new migration has therefore not been applied to any database, and the live `/api/health` still reports `storage: "local-json"` and `amplifyBackendConfigured: false`. The managed PostgreSQL backend and managed authentication are planned, not live.

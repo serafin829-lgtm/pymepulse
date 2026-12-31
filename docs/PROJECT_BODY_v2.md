@@ -4,7 +4,7 @@
 
 PymePulse is a live website auditor for local small businesses, built and deployed on AWS Amplify (Gen 3) for the AWS Amplify Your Ideas competition.
 
-A clinic, a renovation company, or a family shop can lose customers because of defects the owner never sees: a phone number that cannot be tapped on mobile, no WhatsApp button, missing LocalBusiness structured data, or missing legal pages required by Spain's LSSI-CE and the EU GDPR.
+A clinic, a renovation company, or a family shop can lose customers because of defects the owner never sees: a phone number that cannot be tapped on mobile, no messaging app button, missing LocalBusiness structured data, or missing legal pages required by Spain's LSSI-CE and the EU GDPR.
 
 Enter a URL and PymePulse inspects the live site on the server, scores four pillars (speed and security, local SEO, lead conversion, and EU compliance), and translates the defects into estimated lost leads and euros per month. The owner can adjust monthly visitors and average ticket. The app then provides:
 
@@ -24,7 +24,7 @@ Enter a URL and PymePulse inspects the live site on the server, scores four pill
 
 - Next.js 15 built with the official Amplify Next.js adapter, configured in `amplify.jsonc`.
 - Deployed with `aws amplifygen3 deploy` on the free Basic plan.
-- SQL migrations for the managed PostgreSQL backend are in `migrations/`. The current public health check reports the local JSON fallback, because the backend URL is not configured on the live deployment.
+- SQL migrations for the managed PostgreSQL backend are in `migrations/`. The current public health check reports the local JSON fallback, because the backend URL is not configured on the live deployment. Connecting the managed database and managed authentication is planned.
 - The Amplify skill was installed with `aws agent-toolkit add-skill --skill-name aws-amplify` (aws-amplify v3). The terminal output is in the repository.
 
 ## Commercial potential
