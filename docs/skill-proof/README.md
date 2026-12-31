@@ -35,7 +35,7 @@ The skill was installed on 31 Dec 2026 at 12:45 (Madrid time). The app had first
 | 11:33 | First publication of PymePulse (commit `41a0039`). |
 | 12:45 | `aws agent-toolkit add-skill --skill-name aws-amplify` installed aws-amplify v3. |
 | 13:15 | New migration `migrations/20261231121515_action_progress_owner_scope.sql` written (file name uses the UTC timestamp, 12:15 UTC). |
-| After 13:15 | `/api/progress` route, storage fallback and saved 30-day plan progress committed. The commit hash and time are in the git history. |
+| 13:16 | `/api/progress` route, storage fallback and saved 30-day plan progress committed. Commit `5f9931e`, 31 Dec 2026 13:16 Madrid time. |
 
 Guidance followed:
 
