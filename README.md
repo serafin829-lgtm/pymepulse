@@ -115,6 +115,18 @@ Official documentation:
 
 ---
 
+## Amplify Agent Toolkit skill proof
+
+The Amplify skill was installed with the official AWS Agent Toolkit command:
+
+```bash
+aws agent-toolkit add-skill --skill-name aws-amplify
+```
+
+The real terminal output, a rendered image of it, and the installed skill files are in [`docs/skill-proof/`](./docs/skill-proof/). The installed skill is also committed at [`.kiro/skills/aws-amplify/`](./.kiro/skills/aws-amplify/).
+
+---
+
 ## License
 
 Licensed under the [MIT License](./LICENSE).

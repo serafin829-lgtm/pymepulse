@@ -1,75 +1,140 @@
 # PymePulse: Turning Invisible Small-Business Website Defects into Revenue Recovery on AWS Amplify ($0/month)
 
 **Category:** Commercial Potential (`#commercial-potential`)  
-**Live App:** `[INSERT_LIVE_AMPLIFY_URL]`  
-**Public GitHub Repository (MIT):** `[INSERT_PUBLIC_GITHUB_REPO_URL]`  
-**Demo Video:** `[INSERT_PUBLIC_YOUTUBE_OR_VIMEO_URL]`
+**Live app:** https://main.d2gd3oggr9vyv8.amplifyapp.com  
+**Public GitHub repository (MIT):** https://github.com/serafin829-lgtm/pymepulse  
+**Demo video:** VIDEO_V2_URL  
+**Amplify skill proof:** https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof
 
 ---
 
-## 1. Overview: Why PymePulse Matters & The Problem It Solves
+## 1. Overview: why PymePulse matters and the problem it solves
 
-If you walk down any street in Madrid, Valencia, or any European town, you will find thriving local businesses—dental clinics, home renovation contractors, plumbers, restaurants, and family-run shops—whose websites quietly bleed customers every single day.
+Walk down a street in Madrid, Valencia, or almost any European town and you will pass dental clinics, renovation contractors, plumbers, restaurants, and family shops whose websites quietly lose customers every day.
 
-Working closely with local small businesses (PYMEs) through a web studio, we noticed the same painful pattern over and over again:
-1. **Mobile friction kills high-intent leads:** Over 70% of local searches happen on a smartphone, yet most SMB websites display their phone number as plain unclickable text and lack a direct WhatsApp button.
-2. **Invisible to Google Maps & AI search:** Almost none ship valid `LocalBusiness` JSON-LD structured data, causing them to lose local pack clicks to less skilled competitors.
-3. **Silent legal exposure:** Under Spain's Law 34/2002 (**LSSI-CE**) and the **EU GDPR**, commercial websites must publish an *Aviso Legal*, *Política de Privacidad*, and cookie notice—omissions that carry real regulatory fines from the AEPD.
-4. **Enterprise tools don't speak SMB language:** A plumber or clinic owner does not know what "missing canonical tag" or "62/100 Lighthouse score" means, and they will not pay €150/month for a complex SEO suite.
+The owner of a small renovation company is the user I designed for. She gets most of her enquiries from people searching on a phone, and she has neither the time nor the budget to read an SEO report. Her website can fail her in ways she cannot see:
 
-**PymePulse** solves this in 15 seconds. Enter any small business URL, select its vertical, and PymePulse runs a **live, server-side multi-signal HTTP & DOM inspection** across four pillars—**Speed & Security**, **Local SEO & Schema**, **Lead Conversion**, and **EU LSSI/GDPR Compliance**. It then translates every defect into **estimated monthly lost leads and € revenue leakage**, builds an interactive **30-day action plan**, compares the site side-by-side against a local competitor, and generates **domain-tailored copy-paste code patches**—all in English or Spanish.
+1. **Mobile friction kills high-intent leads.** The phone number is plain text, so a visitor on a smartphone cannot tap to call, and there is no WhatsApp button.
+2. **The business is hard to read for local search.** Without valid `LocalBusiness` JSON-LD structured data, opening hours, service area, and contact details are not machine-readable.
+3. **Legal pages are missing.** Under Spain's Law 34/2002 (LSSI-CE) and the EU GDPR, a commercial website must publish a legal notice (*Aviso Legal*), a privacy policy, and cookie information. Missing pages are a regulatory risk, not just a design detail.
+4. **Existing tools speak the wrong language.** Enterprise SEO suites are priced and written for marketers. A score of "62/100" or a "missing canonical tag" does not tell an owner what it costs her.
 
----
+**PymePulse** answers in seconds. Enter a small-business URL, choose the vertical, and a live server-side inspection checks four pillars: **Speed & Security**, **Local SEO & Schema**, **Lead Conversion**, and **EU LSSI/GDPR Compliance**. It then translates the defects into **estimated lost leads and euros per month**, builds an interactive **30-day action plan**, compares the site with a local competitor, and generates **code patches tailored to that domain**, in English or Spanish.
 
-## 2. How We Built It for AWS Amplify
-
-PymePulse is engineered natively for the **new AWS Amplify (`amplifygen3`)** using **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Cheerio**:
-
-- **AWS Amplify Gen 3:** The root `amplify.jsonc` sets the official Next.js adapter as the build command and enables the backend. The project is prepared for the `aws-amplify` skill from the AWS Agent Toolkit and deploys with `aws amplifygen3 deploy`.
-- **Server-Side Live Inspector (`/api/audit` & `/api/compare`):** Runs directly in Amplify's Next.js SSR runtime with a strict **SSRF guard** (blocking private IPv4/IPv6 ranges and localhost) and a 9-second `AbortController` timeout. It measures real Time-to-First-Byte (TTFB), inspects TLS & HTTP security headers, parses JSON-LD scripts, checks mobile viewport and image `alt` accessibility, detects `tel:` and `wa.me` CTAs, and scans for EU GDPR/LSSI-CE legal disclosures.
-- **Managed PostgreSQL 17 & Better Auth:** Two timestamped SQL migrations define `industry_benchmarks`, `site_audits`, and `action_progress`. Row-level security is enabled, and browser roles have no direct grants. Server routes use the official Amplify backend client SDK and sign requests with the app's IAM role. An HttpOnly cookie keeps each visitor's history separate.
+The live demo uses `example.com` as a deliberately bare page. It scores **32/100**. With the default assumptions for home services (1,400 monthly visitors and an average ticket of €1,850), PymePulse estimates **€12,303/month** at risk. These euro figures are estimates from adjustable assumptions, not measured revenue. The owner can move both sliders to match her own traffic and ticket size.
 
 ---
 
-## 3. Our Key "Aha" Moment During the Build
+## 2. How it is built on AWS Amplify
 
-Our first prototype displayed a clean technical scorecard (0–100) and a list of passing/failing checks. When we critically evaluated it from the eyes of a local business owner, we realized a hard truth: **nobody wakes up wanting a better meta description—they wake up wanting more phone calls and booked jobs.**
+PymePulse is a **Next.js 15** application (App Router, TypeScript, Tailwind CSS v4, Cheerio) deployed on the new **AWS Amplify (Gen 3)**.
 
-That triggered our biggest architectural pivot:
-1. **Translating defects into Euros:** We attached a conservative conversion-penalty weight to each defect and built an interactive **Revenue Leakage Simulator** calibrated to five real SMB verticals. Watching a clinic owner drag their monthly visitors slider and see *"€1,420/month lost because mobile visitors can't tap to call or WhatsApp"* turns an abstract audit into immediate action.
-2. **Showing, not telling:** We added a **Live vs. Optimized Google SERP Preview** that renders the site's actual scraped `<title>` and `<meta description>` beside the patched version, paired with a **Live Projected Score** inside the 30-day checklist that climbs in real time as tasks are ticked off.
-3. **Eliminating the implementation gap:** Instead of ending with advice ("add JSON-LD"), PymePulse generates the exact HTML, JSON-LD, zero-JS WhatsApp bar, and Next.js security headers customized to the scanned domain.
+![PymePulse architecture on AWS Amplify](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/architecture.svg)
 
----
-
-## 4. A Tip for the AWS Builder Community
-
-When building a full-stack app with **AWS Amplify Gen 3**, follow the official [configuration reference](https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html) and use the [backend client SDK](https://docs.aws.amazon.com/amplify/latest/userguide/backend-server-code.html) for server code. Amplify injects `AMPLIFY_BACKEND_URL` and lets server routes authenticate with the environment's IAM role, so there is no database secret to manage. A dual-mode storage adapter (see `src/lib/storage.ts`) also lets contributors run the app locally with a JSON file.
-
-Another useful tip: the official guides on [tables and migrations](https://docs.aws.amazon.com/amplify/latest/userguide/backend-data.html) and [securing data](https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.html) explain that migration filenames need a 14-digit timestamp and that new tables have no default grants for browser roles. Put the table, its grants, and its row-level security settings in the same migration.
+- **One configuration file.** `amplify.jsonc` sets the official Next.js adapter as the build command, declares the output directory `.amplify`, and configures the managed backend. Deployment is `aws amplifygen3 deploy` for preview and `aws amplifygen3 deploy --env production` for production.
+- **Server-side inspection.** `/api/audit` and `/api/compare` run in Amplify's Next.js server runtime. They measure real time to first byte, read TLS and HTTP security headers, parse JSON-LD, check the mobile viewport and image `alt` coverage, detect `tel:` and WhatsApp links and lead forms, and look for legal notice, privacy, and cookie links.
+- **SSRF protection.** Before any request, the server resolves the hostname and refuses private, loopback, link-local, and reserved address ranges, including the IPv4 benchmark range. Only ports 80 and 443 are allowed, redirects are re-checked, responses are capped at 2 MB, and a timeout stops slow sites.
+- **Data model.** Two timestamped SQL migrations in `migrations/` define `industry_benchmarks`, `site_audits`, and `action_progress`, with row-level security enabled and no direct grants to browser roles. The server uses the Amplify backend client and signs requests with its IAM role, so there is no database password in the app. An HttpOnly, Secure, SameSite cookie separates each visitor's history.
+- **Honest deployment note.** The public `/api/health` endpoint currently reports `storage: "local-json"` and `amplifyBackendConfigured: false`. The live demo therefore stores audit history with the built-in JSON fallback rather than the managed PostgreSQL backend. The schema, migrations, and server adapter for PostgreSQL are in the repository and are ready for the backend connection.
 
 ---
 
-## 5. What We Learned & What We Would Do Differently
+## 3. Proof that the Amplify skill was installed
 
-- **What we learned:** Deterministic HTTP/DOM inspection makes the audit explainable: every finding points to something observed in the page or its response headers. It also avoids the cost of sending every basic HTML check to a language model. If a website cannot be read, showing a clear error is better than presenting an invented result.
-- **What we would do differently:** In the next iteration (and during Finalist Revisions if selected), we would add automated weekly scheduled re-audits via EventBridge + email alerts when a competitor overtakes your local score, plus a headless Core Web Vitals (LCP/CLS) lighthouse worker for deeper mobile rendering telemetry.
+The Amplify skill from the AWS Agent Toolkit was installed with AWS CLI v2 (aws-cli/2.44.11) using the official command:
+
+```bash
+aws agent-toolkit add-skill --skill-name aws-amplify
+```
+
+The command finished with exit code 0 and printed:
+
+```text
+Installed aws-amplify (v3) to Kiro — ~/.kiro/skills.
+```
+
+The repository contains the real terminal capture, a rendered image of it, and the skill files the toolkit downloaded, in [`docs/skill-proof/`](https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof). A copy of the installed skill is also committed at `.kiro/skills/aws-amplify/`. No AWS credentials were created or used for the installation.
+
+The skill's guidance is written around Amplify Gen 3: `amplify.jsonc`, `aws amplifygen3`, the free Basic plan, managed Postgres, migrations, and row-level security. That is the structure of this repository: one `amplify.jsonc`, the Next.js adapter build, and timestamped SQL migrations.
+
+![Terminal proof of the Amplify skill installation](https://raw.githubusercontent.com/serafin829-lgtm/pymepulse/main/docs/skill-proof/terminal-output.png)
 
 ---
 
-## 6. Cost of Running PymePulse
+## 4. The "aha" moment
 
-PymePulse is architected to run at **$0.00/month** on the **AWS Amplify Free Basic Plan**:
+The first prototype showed a technical score from 0 to 100 and a list of passing and failing checks. Looking at it as the renovation-company owner would, the problem was obvious: **nobody wakes up wanting a better meta description. They wake up wanting more phone calls and booked jobs.**
 
-| AWS Service / Component | Usage Profile | Monthly Cost |
+That changed the product in three ways:
+
+1. **Defects became euros.** Each defect carries a conversion-penalty weight. The revenue simulator combines those weights with monthly visitors, average ticket, and a baseline conversion rate for the chosen vertical. The result is a monthly and annual estimate the owner can challenge by moving the sliders.
+2. **The fix is shown, not described.** The search snippet preview puts the page's real `<title>` and meta description next to an optimized local version. In the 30-day plan, ticking a task updates the projected score and the recovered euros immediately. In the demo, completing three quick wins moves the projected score from 32 to 57.
+3. **The implementation gap disappeared.** Instead of ending with "add JSON-LD", PymePulse generates the JSON-LD, a mobile call and WhatsApp bar, security headers, and legal footer links, filled in for the scanned domain and ready to copy.
+
+---
+
+## 5. A tip for the AWS builder community
+
+Use the official [configuration reference](https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html) and the [backend client guide](https://docs.aws.amazon.com/amplify/latest/userguide/backend-server-code.html) together. Amplify injects `AMPLIFY_BACKEND_URL`, and server routes authenticate with the environment's IAM role, so the application does not need a database secret.
+
+Two practical details saved time:
+
+- Check `/api/health` after every deploy. It reports whether the backend URL is present, which immediately shows whether the app is using the managed database or the local fallback.
+- The guides on [tables and migrations](https://docs.aws.amazon.com/amplify/latest/userguide/backend-data.html) and [securing data](https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.html) explain that migration filenames need a 14-digit timestamp and that new tables have no default grants for browser roles. Keep the table definition, grants, and row-level security in the same migration.
+
+For an audit tool that fetches user-supplied URLs, validate the resolved IP address, not only the hostname, and repeat the check on every redirect.
+
+---
+
+## 6. What I learned and what I would do differently
+
+- **What I learned:** Deterministic HTTP and DOM inspection makes every finding explainable, because each one points to something observed in the page or its response headers. It also avoids paying to send basic HTML checks to a language model. When a website cannot be read, a clear error is better than an invented result.
+- **What I would do differently:** I would connect the managed PostgreSQL backend before the public launch and confirm it through `/api/health`, instead of relying on the local fallback. Next, I would add scheduled weekly re-audits with an alert when a competitor's score moves ahead, and a rendered Core Web Vitals check for mobile performance.
+
+---
+
+## 7. Commercial potential
+
+**Who pays.** Two buyers:
+
+- **Local small businesses** in Spain and the EU that depend on phone calls and messages from local search.
+- **Small web studios and freelance marketers** who audit client websites and need a report a client can understand.
+
+**Market size.** Spain had **3,310,824 active companies on 1 January 2025** ([INE, DIRCE 2025](https://www.ine.es/dyngs/Prensa/DIRCE2025.htm)). The EU had **33.9 million small and medium-sized enterprises in 2024**, and 94.4% of EU enterprises were micro enterprises ([Eurostat, structural business statistics](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Structural_business_statistics_overview)). These businesses are the audience for a plain-language audit.
+
+**Proposed pricing** (not yet charged):
+
+| Plan | Price | For whom | What it includes |
+| --- | --- | --- | --- |
+| Free audit | €0 | Any business | One live audit, revenue estimate, action plan, copy-paste fixes |
+| Monitor | €19/month | A single business | Saved history, monthly re-audit, change alerts |
+| Agency | €49/month | Studios and freelancers | Many client sites, competitor diffs, exportable client reports |
+
+**Why it can work as a business.** The product runs on the Amplify Basic plan with no paid third-party APIs, so the cost of serving a free audit stays within the plan allowances. The paid plans sell continuity: tracking, comparison, and client-ready reports. The Spanish and English interface fits both the home market and the wider EU.
+
+---
+
+## 8. Cost of running PymePulse
+
+| Component | Role | Monthly cost on the Basic plan |
 | --- | --- | --- |
-| AWS Amplify Hosting & Next.js SSR | Free Basic Plan (preview + production environments) | **$0.00** |
-| Managed PostgreSQL 17 Backend & Data API | Included in Amplify Free Basic Plan | **$0.00** |
-| Managed Better Auth (EN/ES) | Included in Amplify Free Basic Plan | **$0.00** |
-| Third-Party Paid APIs | None (Node HTTP(S) + Cheerio HTML engine) | **$0.00** |
-| **Total Monthly Operating Cost** | | **$0.00 / month** |
+| AWS Amplify Hosting and Next.js server rendering | Public app and API routes | $0.00 within plan allowances |
+| Amplify managed backend (PostgreSQL, auth) | Defined in `amplify.jsonc` and `migrations/`; not connected on the current live deployment | $0.00 within plan allowances when enabled |
+| Third-party paid APIs | None. Inspection uses Node HTTP(S) and Cheerio | $0.00 |
+| **Total** | | **$0.00/month within plan allowances** |
 
-These are expected costs within the Basic plan's allowances, not measured billing data. According to AWS, the Basic plan includes 1 million CDN requests and 100 GB of data transfer per month, and overage charges are not available on Basic. See [Amplify pricing and spend limits](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).
+These are expected costs within the Basic plan allowances, not measured billing data. AWS documents the Basic plan allowances and spend limits in [Amplify pricing](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).
+
+---
+
+## 9. How this entry maps to the judging criteria
+
+| Criterion (25%) | Where PymePulse addresses it |
+| --- | --- |
+| Technical innovation and originality | A live multi-signal audit that converts technical defects into an adjustable euro estimate, with an SSRF-guarded server fetcher and domain-specific code patches. |
+| Craft and execution | Public Amplify URL, responsive English/Spanish UI, explicit error for blocked or unreadable sites, typed codebase, MIT license, README with local and deploy steps. |
+| Usefulness and impact | A named user, the small-business owner, gets the problem in money, a weekly plan, and the code to fix it. |
+| Creativity and storytelling | The demo video opens with the competition mention and the problem, shows the live app, and the article describes the pivot from technical scores to revenue. |
 
 ---
 

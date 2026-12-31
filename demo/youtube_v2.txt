@@ -1,0 +1,30 @@
+TITLE:
+PymePulse — Turn Invisible Small-Business Website Defects into Revenue Recovery | AWS Amplify Your Ideas
+
+DESCRIPTION:
+#AWSAmplifyCompetition
+
+This is my entry for the AWS Amplify Your Ideas competition, in the Commercial Potential category (#commercial-potential).
+
+PymePulse audits any local small-business website live and turns invisible defects — a phone number that can't be tapped, no WhatsApp button, missing LocalBusiness structured data, missing EU/Spain legal pages — into estimated lost leads and euros per month, a 30-day action plan, a competitor comparison, and copy-paste code fixes. English and Spanish.
+
+Live app (AWS Amplify): https://main.d2gd3oggr9vyv8.amplifyapp.com
+GitHub repo (MIT): https://github.com/serafin829-lgtm/pymepulse
+Builder Center article: https://builder.aws.com/content/3OEmJvBZaUYac38hGst9N50b7cP/pymepulse-turning-invisible-small-business-website-defects-into-revenue-recovery-on-aws-amplify-dollar0month
+Amplify skill proof: https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof
+
+Built with Next.js 15 on AWS Amplify (Gen 3), free Basic plan, $0/month within plan allowances.
+
+Chapters:
+00:00 Entry for the AWS Amplify Your Ideas competition
+00:08 The problem for local small businesses
+00:34 Live audit
+00:48 Revenue leakage simulator
+00:56 Search snippet preview and diagnostic signals
+01:03 30-day action plan
+01:11 Copy-paste fixes
+01:20 Competitor diff, Spanish, export
+01:27 AWS Amplify architecture
+01:40 Amplify skill from the AWS Agent Toolkit
+01:53 Commercial potential and pricing
+02:12 Try it live
