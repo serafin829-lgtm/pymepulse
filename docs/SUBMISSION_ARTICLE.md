@@ -3,7 +3,7 @@
 **Category:** Commercial Potential (`#commercial-potential`)  
 **Live app:** https://main.d2gd3oggr9vyv8.amplifyapp.com  
 **Public GitHub repository (MIT):** https://github.com/serafin829-lgtm/pymepulse  
-**Demo video:** VIDEO_V2_URL  
+**Demo video:** https://youtu.be/BBhxcIRuWCM  
 **Amplify skill proof:** https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof
 
 ---

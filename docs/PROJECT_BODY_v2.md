@@ -16,7 +16,7 @@ Enter a URL and PymePulse inspects the live site on the server, scores four pill
 
 **Live app:** https://main.d2gd3oggr9vyv8.amplifyapp.com  
 **Code (MIT):** https://github.com/serafin829-lgtm/pymepulse  
-**Demo video:** VIDEO_V2_URL  
+**Demo video:** https://youtu.be/BBhxcIRuWCM  
 **Article:** https://builder.aws.com/content/3OEmJvBZaUYac38hGst9N50b7cP/pymepulse-turning-invisible-small-business-website-defects-into-revenue-recovery-on-aws-amplify-dollar0month  
 **Amplify skill proof:** https://github.com/serafin829-lgtm/pymepulse/tree/main/docs/skill-proof
 
